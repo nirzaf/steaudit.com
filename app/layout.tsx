@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import { Inter, Outfit } from 'next/font/google';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import WhatsAppChat from '@/components/WhatsAppChat';
 import { Toaster } from 'react-hot-toast';
 import { SITE_URL, buildMetadata } from '@/lib/metadata';
 import { organizationSchema } from '@/lib/structuredData';
@@ -52,12 +52,8 @@ export default function RootLayout({
                     {children}
                     <Footer />
                     <Toaster position="top-right" />
+                    <WhatsAppChat />
                 </LocaleProvider>
-                <Script
-                    id="hs-script-loader"
-                    src="//js-eu1.hs-scripts.com/144768548.js"
-                    strategy="afterInteractive"
-                />
             </body>
         </html>
     );
