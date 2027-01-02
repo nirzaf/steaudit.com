@@ -100,7 +100,7 @@ export default function WhatsAppChat() {
                             type="button"
                             onClick={close}
                             aria-label={t('Close WhatsApp chat', 'إغلاق محادثة واتساب')}
-                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white/90 transition hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white/90 transition hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                         >
                             <X size={18} />
                         </button>

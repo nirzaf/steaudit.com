@@ -19,7 +19,7 @@ export default function AboutPage() {
     ]);
 
     return (
-        <div className="pt-20">
+        <div >
             <JsonLd data={breadcrumbList} id="breadcrumb-about" />
             <HeroSection />
             <OurStory />

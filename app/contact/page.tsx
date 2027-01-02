@@ -18,7 +18,7 @@ export default function ContactPage() {
     const contactPageSchema = buildContactPageSchema();
 
     return (
-        <div className="pt-20">
+        <div >
             <JsonLd data={breadcrumbList} id="breadcrumb-contact" />
             <JsonLd data={contactPageSchema} id="contact-page-schema" />
             <Contact />

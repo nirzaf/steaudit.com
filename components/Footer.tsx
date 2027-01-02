@@ -33,23 +33,23 @@ const Footer = () => {
             <h3 className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-brand-secondary to-brand-accent">
               STE Audit
             </h3>
-            <p className="text-gray-400 leading-relaxed">
+            <p className="text-slate-300 leading-relaxed">
               {t(
                 'Professional auditing and consultancy services in Qatar, providing expert guidance for business growth.',
                 'خدمات تدقيق واستشارات مهنية في قطر، نقدم إرشادات الخبراء لنمو الأعمال.'
               )}
             </p>
             <div className="flex space-x-4 rtl:space-x-reverse">
-              <a href="#" className="p-2 bg-white/5 rounded-lg hover:bg-brand-secondary/20 transition-colors duration-300">
+              <a href="#" aria-label="Facebook" className="p-2.5 min-h-11 min-w-11 inline-flex items-center justify-center bg-white/5 rounded-lg hover:bg-brand-secondary/20 hover:-translate-y-0.5 transition-all duration-300">
                 <FaFacebook size={20} className="text-brand-accent" />
               </a>
-              <a href="#" className="p-2 bg-white/5 rounded-lg hover:bg-brand-secondary/20 transition-colors duration-300">
+              <a href="#" aria-label="Twitter" className="p-2.5 min-h-11 min-w-11 inline-flex items-center justify-center bg-white/5 rounded-lg hover:bg-brand-secondary/20 hover:-translate-y-0.5 transition-all duration-300">
                 <FaTwitter size={20} className="text-brand-accent" />
               </a>
-              <a href="#" className="p-2 bg-white/5 rounded-lg hover:bg-brand-secondary/20 transition-colors duration-300">
+              <a href="#" aria-label="LinkedIn" className="p-2.5 min-h-11 min-w-11 inline-flex items-center justify-center bg-white/5 rounded-lg hover:bg-brand-secondary/20 hover:-translate-y-0.5 transition-all duration-300">
                 <FaLinkedin size={20} className="text-brand-accent" />
               </a>
-              <a href="#" className="p-2 bg-white/5 rounded-lg hover:bg-brand-secondary/20 transition-colors duration-300">
+              <a href="#" aria-label="Instagram" className="p-2.5 min-h-11 min-w-11 inline-flex items-center justify-center bg-white/5 rounded-lg hover:bg-brand-secondary/20 hover:-translate-y-0.5 transition-all duration-300">
                 <FaInstagram size={20} className="text-brand-accent" />
               </a>
             </div>
@@ -66,7 +66,7 @@ const Footer = () => {
                   <Link 
                     href={link.href} 
                     id={`footer-link-${link.href === '/' ? 'home' : link.href.substring(1)}`}
-                    className="text-gray-400 hover:text-brand-accent transition-colors duration-300 flex items-center gap-2"
+                    className="text-slate-300 hover:text-brand-accent transition-all duration-300 flex items-center gap-2 py-1 hover:translate-x-1 rtl:hover:-translate-x-1"
                   >
                     <span className="w-1.5 h-1.5 bg-brand-secondary rounded-full"></span>
                     {link.name}
@@ -87,7 +87,7 @@ const Footer = () => {
                   <Link 
                     href={service.href} 
                     id={`footer-service-${service.href.split('#')[1]}`}
-                    className="text-gray-400 hover:text-brand-accent transition-colors duration-300 flex items-center gap-2"
+                    className="text-slate-300 hover:text-brand-accent transition-all duration-300 flex items-center gap-2 py-1 hover:translate-x-1 rtl:hover:-translate-x-1"
                   >
                     <span className="w-1.5 h-1.5 bg-brand-secondary rounded-full"></span>
                     {service.name}
@@ -102,14 +102,17 @@ const Footer = () => {
             <h4 className="text-lg font-semibold mb-6 border-b border-brand-secondary/30 pb-2 inline-block">
               {t('Contact Us', 'تواصل معنا')}
             </h4>
-            <ul className="space-y-4 text-gray-400">
+            <ul className="space-y-4 text-slate-300">
               <li className="flex items-start gap-3">
                 <MapPin size={20} className="text-brand-secondary shrink-0 mt-1" />
                 <a href="https://maps.google.com/?q=25.279182,51.551842" target="_blank" rel="noopener noreferrer" className="hover:text-brand-accent transition-colors">{t('Global Business Center, Corniche Road, 2nd Floor, Office 1, Doha, Qatar', 'مركز الأعمال العالمي، طريق الكورنيش، الطابق الثاني، مكتب 1، الدوحة، قطر')}</a>
               </li>
               <li className="flex items-center gap-3">
                 <Phone size={20} className="text-brand-secondary shrink-0" />
-                <a href="tel:+97450008194" id="footer-contact-phone" className="hover:text-brand-accent transition-colors">+974 5000 8194</a>
+                <span className="flex flex-col gap-1">
+                  <a href="tel:+97450008194" id="footer-contact-phone" className="hover:text-brand-accent transition-colors">+974 5000 8194</a>
+                  <a href="tel:+97450452725" className="hover:text-brand-accent transition-colors">+974 5045 2725</a>
+                </span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail size={20} className="text-brand-secondary shrink-0" />
@@ -119,7 +122,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-400">
           <p>© {new Date().getFullYear()} Salem Taleb Efaifa. {t('All Rights Reserved.', 'جميع الحقوق محفوظة.')}</p>
           <div className="flex items-center gap-1">
             <span>{t('Powered by', 'بدعم من')}</span>

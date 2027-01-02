@@ -48,8 +48,9 @@ export default function RootLayout({
             </head>
             <body className="font-sans min-h-screen bg-site-bg antialiased">
                 <LocaleProvider>
+                    <a href="#main-content" className="skip-link">Skip to content</a>
                     <Navbar />
-                    {children}
+                    <main id="main-content">{children}</main>
                     <Footer />
                     <Toaster position="top-right" />
                     <WhatsAppChat />

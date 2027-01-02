@@ -19,7 +19,7 @@ const ServiceCard = ({ title, description, index }: ServiceCardProps) => {
       transition={{ duration: 0.5, delay: index * 0.1 }}
       className="relative group"
     >
-      <div className="h-full flex flex-col rounded-2xl bg-white shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-transparent group-hover:-translate-y-1">
+      <div className="card card-hover h-full flex flex-col overflow-hidden">
         <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-brand-secondary/30 via-brand-accent/30 to-brand-accent-alt/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         <div className="flex-1 p-8 flex flex-col justify-between gap-6">
           <div className={`flex-1 flex flex-col items-center text-center gap-4 ${isRTL ? 'rtl' : ''}`} dir={isRTL ? 'rtl' : 'ltr'}>
