@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type ChangeEvent, type FormEvent } from 'react';
-import { HiPhone, HiMail, HiLocationMarker, HiExternalLink } from 'react-icons/hi';
+import { HiPhone, HiMail, HiLocationMarker, HiExternalLink, HiCheckCircle } from 'react-icons/hi';
 import { supabase } from '../lib/supabase';
 import type { ContactFormData } from '../types/contact';
 import { toast } from 'react-hot-toast';
@@ -18,17 +18,28 @@ export default function Contact() {
     message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errors, setErrors] = useState<Partial<Record<keyof ContactFormData, string>>>({});
+  const [sent, setSent] = useState(false);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
+    setFormData(prev => ({ ...prev, [name]: value }));
+    setErrors(prev => ({ ...prev, [name]: undefined }));
   };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    const next: typeof errors = {};
+    if (formData.name.trim().length < 2) next.name = t('Please enter your name.', 'يرجى إدخال اسمك.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) next.email = t('Please enter a valid email address.', 'يرجى إدخال بريد إلكتروني صحيح.');
+    if (formData.subject.trim().length < 3) next.subject = t('Please add a subject.', 'يرجى إضافة موضوع.');
+    if (formData.message.trim().length < 10) next.message = t('Please tell us a little more (10+ characters).', 'يرجى كتابة المزيد قليلاً (10 أحرف على الأقل).');
+    setErrors(next);
+    if (Object.keys(next).length) { document.getElementById(Object.keys(next)[0])?.focus(); return; }
+    if (!supabase) {
+      window.location.href = 'mailto:info@steaudit.com?subject=' + encodeURIComponent(formData.subject) + '&body=' + encodeURIComponent(formData.message);
+      return;
+    }
     setIsSubmitting(true);
 
     try {
@@ -44,7 +55,7 @@ export default function Contact() {
 
       if (error) throw error;
 
-      toast.success(locale === 'ar' ? 'تم إرسال الرسالة بنجاح!' : 'Message sent successfully!');
+      setSent(true);
       setFormData({
         name: '',
         email: '',
@@ -70,15 +81,17 @@ export default function Contact() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Section Header */}
         <div className="text-center mb-12">
-          <h2 className="text-2xl md:text-3xl font-medium tracking-tight text-brand-primary mb-4">
+          <p className="eyebrow justify-center">{t('Contact', 'تواصل معنا')}</p>
+          <h1 className="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-brand-primary mb-4">
             {t('Get in Touch', 'تواصل معنا')}
-          </h2>
+          </h1>
+          <p className="text-brand-primary/70 max-w-xl mx-auto">{t('Tell us about your business and a partner will reply within one business day.', 'أخبرنا عن عملك وسيرد عليك أحد الشركاء خلال يوم عمل واحد.')}</p>
           <div className="h-px w-32 mx-auto bg-gradient-to-r from-transparent via-brand-primary/20 to-transparent"></div>
         </div>
 
         {/* Business Hours Card - Full Width */}
         <div className="mb-12">
-          <div className="bg-white rounded-xl shadow-lg p-8 transform hover:-translate-y-1 transition-all duration-300 border border-brand-primary/10">
+          <div className="card card-hover p-6 sm:p-8">
             <div className="max-w-4xl mx-auto">
               <h3 className="text-2xl font-semibold text-brand-primary mb-6 text-center">
                 {t('Business Hours', 'ساعات العمل')}
@@ -115,8 +128,8 @@ export default function Contact() {
           <div className="lg:col-span-2">
             <div className="grid sm:grid-cols-2 gap-6 mb-6">
               {/* Phone Card */}
-              <div className="bg-white rounded-xl shadow-lg p-6 transform hover:-translate-y-1 transition-all duration-300 border border-brand-primary/10">
-                <div className="flex items-start space-x-4">
+              <div className="card card-hover p-6">
+                <div className="flex items-start gap-4 rtl:space-x-reverse">
                   <div className="p-3 bg-brand-primary/5 rounded-lg">
                     <HiPhone className="w-6 h-6 text-brand-primary" />
                   </div>
@@ -128,13 +141,14 @@ export default function Contact() {
                     >
                       +974 5000 8194
                     </a>
+                    <a href="tel:+97450452725" className="block text-lg text-brand-primary/80 hover:text-brand-primary hover:underline">+974 5045 2725</a>
                   </div>
                 </div>
               </div>
 
               {/* Email Card */}
-              <div className="bg-white rounded-xl shadow-lg p-6 transform hover:-translate-y-1 transition-all duration-300 border border-brand-primary/10">
-                <div className="flex items-start space-x-4">
+              <div className="card card-hover p-6">
+                <div className="flex items-start gap-4 rtl:space-x-reverse">
                   <div className="p-3 bg-brand-primary/5 rounded-lg">
                     <HiMail className="w-6 h-6 text-brand-primary" />
                   </div>
@@ -152,8 +166,16 @@ export default function Contact() {
             </div>
 
             {/* Contact Form */}
-            <div className="bg-white rounded-xl shadow-lg p-8 border border-brand-primary/10">
-              <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="card p-6 sm:p-8">
+              {sent ? (
+              <div role="status" className="text-center py-10">
+                <HiCheckCircle className="mx-auto h-14 w-14 text-brand-accent" aria-hidden />
+                <h3 className="mt-4 text-xl font-semibold text-brand-primary">{t('Message sent — thank you!', 'تم إرسال الرسالة — شكراً لك!')}</h3>
+                <p className="mt-2 text-brand-primary/70">{t('Our team will reply within one business day. Need us sooner? Message us on WhatsApp.', 'سيرد فريقنا خلال يوم عمل واحد. هل تحتاجنا بشكل أسرع؟ راسلنا على واتساب.')}</p>
+                <button type="button" onClick={() => setSent(false)} className="btn btn-secondary mt-6">{t('Send another message', 'إرسال رسالة أخرى')}</button>
+              </div>
+            ) : (
+            <form onSubmit={handleSubmit} noValidate className="space-y-5">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-brand-primary/90">
                     {t('Name', 'الاسم')}
@@ -162,12 +184,16 @@ export default function Contact() {
                     type="text"
                     id="name"
                     name="name"
+                    autoComplete="name"
+                    aria-invalid={!!errors.name}
+                    aria-describedby={errors.name ? "name-error" : undefined}
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="mt-1 block w-full px-4 py-3 bg-brand-primary/5 border border-brand-primary/10 rounded-md shadow-sm focus:ring-2 focus:ring-brand-primary focus:border-transparent text-brand-primary placeholder-brand-primary/50"
+                    className="field mt-1.5"
                     placeholder={t('Your name', 'اسمك')}
                   />
+                  {errors.name && <p id="name-error" role="alert" className="mt-1.5 text-sm font-medium text-red-600">{errors.name}</p>}
                 </div>
                 <div>
                   <label htmlFor="email" className="block text-sm font-medium text-brand-primary/90">
@@ -177,12 +203,16 @@ export default function Contact() {
                     type="email"
                     id="email"
                     name="email"
+                    autoComplete="email"
+                    aria-invalid={!!errors.email}
+                    aria-describedby={errors.email ? "email-error" : undefined}
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="mt-1 block w-full px-4 py-3 bg-brand-primary/5 border border-brand-primary/10 rounded-md shadow-sm focus:ring-2 focus:ring-brand-primary focus:border-transparent text-brand-primary placeholder-brand-primary/50"
+                    className="field mt-1.5"
                     placeholder={t('your@email.com', 'your@email.com')}
                   />
+                  {errors.email && <p id="email-error" role="alert" className="mt-1.5 text-sm font-medium text-red-600">{errors.email}</p>}
                 </div>
               <div>
                   <label htmlFor="subject" className="block text-sm font-medium text-brand-primary/90">{t('Subject', 'الموضوع')}</label>
@@ -190,38 +220,42 @@ export default function Contact() {
                     type="text"
                   id="subject"
                   name="subject"
+                  autoComplete="off"
+                  aria-invalid={!!errors.subject}
+                  aria-describedby={errors.subject ? "subject-error" : undefined}
                   value={formData.subject}
                   onChange={handleChange}
                   required
-                  className="mt-1 block w-full px-4 py-3 bg-brand-primary/5 border border-brand-primary/10 rounded-md shadow-sm focus:ring-2 focus:ring-brand-primary focus:border-transparent text-brand-primary placeholder-brand-primary/50"
+                  className="field mt-1.5"
                   placeholder={t('Subject of your message', 'موضوع رسالتك')}
                 />
+                {errors.subject && <p id="subject-error" role="alert" className="mt-1.5 text-sm font-medium text-red-600">{errors.subject}</p>}
               </div>
               <div>
                 <label htmlFor="message" className="block text-sm font-medium text-brand-primary/90">{t('Message', 'الرسالة')}</label>
                 <textarea
                     id="message"
                     name="message"
+                  aria-invalid={!!errors.message}
+                  aria-describedby={errors.message ? "message-error" : undefined}
                     value={formData.message}
                     onChange={handleChange}
                   required
                   rows={4}
-                  className="mt-1 block w-full px-4 py-3 bg-brand-primary/5 border border-brand-primary/10 rounded-md shadow-sm focus:ring-2 focus:ring-brand-primary focus:border-transparent text-brand-primary placeholder-brand-primary/50"
+                  className="field mt-1.5"
                   placeholder={t('Your message', 'رسالتك')}
                 ></textarea>
+                {errors.message && <p id="message-error" role="alert" className="mt-1.5 text-sm font-medium text-red-600">{errors.message}</p>}
                 </div>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className={`w-full bg-brand-primary text-white px-6 py-3 rounded-md font-medium transition-all duration-300 ${
-                    isSubmitting 
-                      ? 'opacity-70 cursor-not-allowed' 
-                      : 'hover:bg-brand-primary/90'
-                  }`}
+                  className="btn btn-primary w-full disabled:opacity-60 disabled:transform-none"
                 >
                   {isSubmitting ? t('Sending...', 'جاري الإرسال...') : t('Send Message', 'إرسال الرسالة')}
                 </button>
               </form>
+            )}
             </div>
           </div>
 
@@ -245,7 +279,7 @@ export default function Contact() {
                     ></iframe>
                   </div>
                   <div className="p-6">
-                    <div className="flex items-start space-x-4">
+                    <div className="flex items-start gap-4 rtl:space-x-reverse">
                       <div className="p-3 bg-brand-primary/5 rounded-lg flex-shrink-0">
                         <HiLocationMarker className="w-6 h-6 text-brand-primary" />
                       </div>

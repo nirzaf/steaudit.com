@@ -25,7 +25,7 @@ export default function ServicesPage() {
     const servicesSchema = buildServicesStructuredData(safeServices);
 
     return (
-        <div className="pt-20">
+        <div >
             <JsonLd data={breadcrumbList} id="breadcrumb-services" />
             <JsonLd data={servicesSchema} id="services-schema" />
             <HeroSection />

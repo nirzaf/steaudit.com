@@ -96,7 +96,7 @@ export default function NewOfficeOpeningPopup() {
                     type="button"
                     onClick={dismiss}
                     aria-label={t('Close announcement', 'إغلاق الإعلان')}
-                    className="absolute top-3 end-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-white transition hover:bg-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="absolute top-3 end-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-white transition hover:bg-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                     <X size={20} />
                 </button>

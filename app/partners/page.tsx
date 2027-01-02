@@ -57,7 +57,7 @@ export default function PartnersPage() {
     ]);
 
     return (
-        <div className="pt-20">
+        <div >
             <JsonLd data={breadcrumbList} id="breadcrumb-partners" />
             <HeroSection />
             <PartnersSection partners={partners} />

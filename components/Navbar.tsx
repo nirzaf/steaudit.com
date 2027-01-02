@@ -24,10 +24,13 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 0);
+      setIsScrolled(window.scrollY > 24);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setIsMobileMenuOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => { window.removeEventListener('scroll', handleScroll); window.removeEventListener('keydown', onKey); };
   }, []);
 
   const navLinks = locale === 'ar'
@@ -62,7 +65,7 @@ const Navbar = () => {
           }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className={`flex justify-between items-center h-20 lg:h-24 ${isRTL ? 'flex-row-reverse' : ''}`}>
+          <div className={`flex justify-between items-center transition-all duration-300 ${isScrolled ? 'h-16 lg:h-[4.5rem]' : 'h-20 lg:h-24'} ${isRTL ? 'flex-row-reverse' : ''}`}>
             {/* Logo */}
             <Link href="/" className="flex items-center group" aria-label="Go to homepage">
               <motion.div
@@ -108,6 +111,9 @@ const Navbar = () => {
                   )}
                 </Link>
               ))}
+              <Link href="/contact" className="btn btn-primary ml-3 !min-h-11 !px-5 hidden lg:inline-flex">
+                {locale === 'ar' ? 'احجز استشارة' : 'Book a consultation'}
+              </Link>
               <button
                 onClick={toggleLocale}
                 id="language-switcher-desktop"
@@ -135,6 +141,7 @@ const Navbar = () => {
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
                 aria-expanded={isMobileMenuOpen}
+                aria-controls="mobile-menu"
               >
                 <AnimatePresence mode="wait">
                   {isMobileMenuOpen ? (
@@ -171,7 +178,7 @@ const Navbar = () => {
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: 0.3, ease: 'easeInOut' }}
-                className="md:hidden overflow-hidden bg-white/98 backdrop-blur-lg shadow-xl rounded-b-2xl border-t border-brand-neutral/20"
+                id="mobile-menu" className="md:hidden overflow-hidden bg-white/98 backdrop-blur-lg shadow-xl rounded-b-2xl border-t border-brand-neutral/20"
               >
                 <div className={`px-4 pt-4 pb-6 space-y-1 ${isRTL ? 'text-right' : ''}`}>
                   {navLinks.map(({ path, label, icon: Icon }, index) => (
@@ -196,7 +203,10 @@ const Navbar = () => {
                       </Link>
                     </motion.div>
                   ))}
-                  <div className="pt-3">
+                  <div className="pt-3 space-y-2">
+                    <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)} className="btn btn-primary w-full">
+                      {locale === 'ar' ? 'احجز استشارة' : 'Book a consultation'}
+                    </Link>
                     <button
                       onClick={() => {
                         toggleLocale();

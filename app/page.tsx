@@ -11,6 +11,7 @@ import PrimeGlobal from '@/components/PrimeGlobal';
 import CrmMarketingSection from '@/components/CrmMarketingSection';
 import { buildMetadata } from '@/lib/metadata';
 import NewOfficeOpeningPopup from '@/components/NewOfficeOpeningPopup';
+import { HowWeWork, FinalCta } from '@/components/HomeHighlights';
 
 // Dynamically import heavy components with GSAP/Lottie animations
 const ServicesShowcase = dynamic(() => import('@/components/ServicesShowcase'), {
@@ -28,6 +29,7 @@ export default function HomePage() {
         <div className="bg-site-bg">
             <NewOfficeOpeningPopup />
             <Hero />
+            <HowWeWork />
             <AuditFilingBanner />
             <WhyChooseUs />
             <PrimeGlobal />
@@ -37,6 +39,7 @@ export default function HomePage() {
             <CrmMarketingSection />
             <MissionVision />
             <About />
+            <FinalCta />
         </div>
     );
 }

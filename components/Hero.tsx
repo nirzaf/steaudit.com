@@ -1,135 +1,162 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { ChevronRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, BadgeCheck, Building2, Globe2, Languages, MapPin, MessageCircle } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useLocale } from './LocaleProvider';
+import { HERO_TEAM_IMAGE } from './homeImages';
+
+const WHATSAPP_URL =
+  'https://wa.me/97450008194?text=' +
+  encodeURIComponent('Hello, I would like to book a consultation with STE Audit.');
+const MAPS_URL = 'https://maps.google.com/?q=25.279182,51.551842';
 
 export default function Hero() {
   const { locale, isRTL } = useLocale();
+  const reduceMotion = useReducedMotion();
   const t = (en: string, ar: string) => (locale === 'ar' ? ar : en);
+  const fade = (delay: number) => ({
+    initial: reduceMotion ? false : { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.7, delay },
+  });
+
+  const trustItems = [
+    { icon: Globe2, label: t('PrimeGlobal member firm', 'شركة عضو في PrimeGlobal') },
+    { icon: Building2, label: t('Partner-led engagements', 'مهام بقيادة الشركاء') },
+    { icon: Languages, label: t('English & Arabic service', 'خدمة بالعربية والإنجليزية') },
+    { icon: MapPin, label: t('Corniche Road, Doha', 'طريق الكورنيش، الدوحة') },
+  ];
 
   return (
-    <div id="home" className="relative min-h-screen" dir={isRTL ? 'rtl' : 'ltr'}>
-      {/* Hero Image with Overlay */}
-      <div className="absolute inset-0">
-        <motion.div
-          initial={{ scale: 1.1, opacity: 0.8 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1.5 }}
-          className="w-full h-full relative"
-        >
-          <Image
-            src="https://ik.imagekit.io/ri5cvrkrr/neve-accounting-01.jpg?updatedAt=1732207350705"
-            alt="Hero background"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover brightness-75"
-          />
-        </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-black/80"></div>
-
-        {/* Subtle Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-[#0f172a]/80 via-[#0f172a]/60 to-brand-secondary/40"></div>
-
-        {/* Glass Panels */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.5 }}
-          className="absolute inset-0"
-        >
-          <div className="absolute top-20 -left-32 w-96 h-96 bg-blue-500/10 backdrop-blur-3xl rounded-full"></div>
-        </motion.div>
+    <section id="home" className="relative overflow-hidden bg-brand-primary-dark" dir={isRTL ? 'rtl' : 'ltr'}>
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div className="absolute -top-40 start-1/4 h-96 w-96 rounded-full bg-brand-secondary/25 blur-3xl" />
+        <div className="absolute bottom-0 end-0 h-80 w-80 rounded-full bg-brand-accent/20 blur-3xl" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]" />
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 pt-20">
-        <div className="max-w-7xl mx-auto">
-          <main className="mt-10 mx-auto max-w-7xl px-4 sm:mt-12 sm:px-6 lg:mt-16 lg:px-8 xl:mt-20">
-            <div className="text-center">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
-                className="backdrop-blur-sm bg-white/[0.05] py-12 px-6 rounded-2xl shadow-2xl border border-white/10"
+      <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-32 sm:px-6 sm:pt-36 lg:px-8 lg:pb-24 lg:pt-40">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          <div>
+            <motion.p
+              {...fade(0.05)}
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-accent-alt"
+            >
+              <BadgeCheck className="h-4 w-4" aria-hidden="true" />
+              {t('Salem Taleb Efaifa · Auditing & Consulting', 'سالم طالب عفيفة · للتدقيق والاستشارات')}
+            </motion.p>
+
+            <motion.h1
+              {...fade(0.15)}
+              className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight !text-white sm:text-5xl xl:text-6xl"
+            >
+              {t('Audit & advisory that gives Qatar businesses ', 'تدقيق واستشارات تمنح شركات قطر ')}
+              <span className="bg-gradient-to-r from-brand-accent-alt to-brand-accent bg-clip-text text-transparent">
+                {t('clarity to grow', 'وضوحاً للنمو')}
+              </span>
+              .
+            </motion.h1>
+
+            <motion.p {...fade(0.25)} className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
+              {t(
+                'From external audit and tax compliance to accounting, payroll and business advisory — partner-led expertise in Doha, backed by the global reach of PrimeGlobal, so you can make confident decisions and stay ahead of every deadline.',
+                'من التدقيق الخارجي والامتثال الضريبي إلى المحاسبة والرواتب واستشارات الأعمال — خبرة بقيادة الشركاء في الدوحة، مدعومة بالانتشار العالمي لشبكة PrimeGlobal، لتتخذ قرارات واثقة وتبقى دائماً قبل المواعيد النهائية.'
+              )}
+            </motion.p>
+
+            <motion.div {...fade(0.35)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Link
+                href="/contact"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-secondary to-brand-accent px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-secondary/30 transition hover:shadow-xl hover:shadow-brand-accent/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-alt focus-visible:ring-offset-2 focus-visible:ring-offset-brand-primary-dark"
               >
-                {/* Tagline */}
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.6 }}
-                  className="text-lg text-brand-accent font-semibold tracking-wide mb-6 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
-                >
-                  {t('Goodbye to Accounting Problems', 'وداعاً لمشاكل المحاسبة')}
-                </motion.p>
+                {t('Book a consultation', 'احجز استشارة')}
+                <ArrowRight
+                  className={`h-5 w-5 transition-transform group-hover:translate-x-0.5 ${isRTL ? 'rotate-180' : ''}`}
+                  aria-hidden="true"
+                />
+              </Link>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 py-3.5 text-base font-semibold text-white backdrop-blur transition hover:border-emerald-400/50 hover:bg-emerald-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-primary-dark"
+              >
+                <MessageCircle className="h-5 w-5 text-emerald-400" aria-hidden="true" />
+                {t('Chat on WhatsApp', 'تحدث عبر واتساب')}
+              </a>
+              <a
+                href="#services"
+                className="inline-flex items-center justify-center px-2 py-3.5 text-base font-semibold text-slate-200 underline decoration-brand-accent/60 decoration-2 underline-offset-8 transition hover:text-white"
+              >
+                {t('Explore our services', 'استكشف خدماتنا')}
+              </a>
+            </motion.div>
 
-                {/* Main Title */}
-                <motion.h1
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.8 }}
-                  className="text-4xl tracking-tight font-extrabold sm:text-5xl md:text-6xl mb-6"
-                >
-                  <span className="block text-white drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)]">
-                    {t('Salem Taleb Efaifa', 'سالم طالب عفيفة')}
+            <motion.ul
+              {...fade(0.45)}
+              className="mt-10 grid max-w-xl grid-cols-1 gap-x-6 gap-y-3 border-t border-white/10 pt-7 min-[480px]:grid-cols-2"
+            >
+              {trustItems.map(({ icon: Icon, label }) => (
+                <li key={label} className="flex items-center gap-2.5 text-sm font-medium text-slate-200">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-brand-accent-alt ring-1 ring-white/10">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <span className="block text-transparent bg-clip-text bg-gradient-to-r from-brand-secondary to-brand-accent mt-2 drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)] [text-shadow:_0_4px_8px_rgb(0_0_0_/_90%)]" style={{ filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.9))' }}>
-                    {t('Auditing & Consultancy in Qatar', 'خدمات التدقيق والاستشارات في قطر')}
-                  </span>
-                </motion.h1>
+                  {label}
+                </li>
+              ))}
+            </motion.ul>
+          </div>
 
-                {/* Description */}
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 1 }}
-                  className="mt-3 text-lg text-white sm:mt-5 sm:text-xl max-w-2xl mx-auto leading-relaxed font-normal drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
-                >
-                  {t(
-                    'Based in Doha, Qatar, Salem Taleb Efaifa Auditing and Consultancy is part of a global alliance of expert firms providing high-quality professional services and advice.',
-                    'مقرنا الدوحة، قطر، وسالم طالب عفيفة للتدقيق والاستشارات عضو في تحالف عالمي يضم نخبة من الخبراء لتقديم خدمات مهنية واستشارات عالية الجودة.'
-                  )}
-                </motion.p>
-
-                {/* Buttons */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 1.2 }}
-                  className="mt-8 sm:mt-10 flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4 px-4"
-                >
-                  {/* Contact Button */}
-                  <Link
-                    href="/contact"
-                    className="group relative w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-brand-secondary to-brand-accent rounded-xl text-white font-semibold overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-brand-secondary/40 hover:scale-105 active:scale-95"
-                  >
-                    <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-brand-accent to-brand-secondary opacity-0 transition-all duration-300 group-hover:opacity-100"></div>
-                    <div className="relative flex items-center justify-center whitespace-nowrap text-sm sm:text-base">
-                      <span>{t('Contact Us', 'تواصل معنا')}</span>
-                      <ChevronRight className={`${isRTL ? 'mr-2' : 'ml-2'} w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:translate-x-1`} />
-                    </div>
-                  </Link>
-
-                  {/* Services Button */}
-                  <a
-                    href="#services"
-                    className="group relative w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 bg-white/10 backdrop-blur-sm rounded-xl text-white font-semibold overflow-hidden transition-all duration-300 hover:bg-white/20 hover:scale-105 active:scale-95 border border-white/20 hover:border-white/40"
-                  >
-                    <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-brand-secondary/20 to-brand-accent/20 opacity-0 transition-all duration-300 group-hover:opacity-100"></div>
-                    <div className="relative flex items-center justify-center whitespace-nowrap text-sm sm:text-base">
-                      <span>{t('Our Services', 'خدماتنا')}</span>
-                      <ChevronRight className={`${isRTL ? 'mr-2' : 'ml-2'} w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:translate-x-1`} />
-                    </div>
-                  </a>
-                </motion.div>
-              </motion.div>
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.2 }}
+            className="relative mb-6 lg:mb-0"
+          >
+            <div
+              className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-brand-secondary/40 via-transparent to-brand-accent/40 blur-xl"
+              aria-hidden="true"
+            />
+            <div className="relative overflow-hidden rounded-[1.75rem] ring-1 ring-white/20">
+              <Image
+                src={HERO_TEAM_IMAGE}
+                alt={t(
+                  'STE audit and advisory professionals reviewing financial reports in a Doha office overlooking the Corniche skyline',
+                  'خبراء التدقيق والاستشارات في STE يراجعون التقارير المالية في مكتب بالدوحة يطل على أفق الكورنيش'
+                )}
+                width={1400}
+                height={787}
+                priority
+                sizes="(max-width: 1024px) 100vw, 560px"
+                className="h-auto w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-primary-dark/50 via-transparent to-transparent" aria-hidden="true" />
             </div>
-          </main>
+
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group absolute -bottom-6 start-4 flex max-w-[calc(100%-2rem)] items-center gap-3.5 rounded-2xl bg-white/95 p-4 shadow-2xl shadow-black/30 backdrop-blur transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent sm:start-6"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-secondary to-brand-accent text-white">
+                <MapPin className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block text-xs font-bold uppercase tracking-wider text-brand-secondary">
+                  {t('Now open — new office', 'افتتحنا — مكتبنا الجديد')}
+                </span>
+                <span className="mt-0.5 block text-sm font-semibold leading-snug text-brand-primary">
+                  {t('Global Business Center, Corniche Road, Doha', 'مركز الأعمال العالمي، طريق الكورنيش، الدوحة')}
+                  <span className="font-medium text-slate-500"> · {t('Get directions', 'احصل على الاتجاهات')}</span>
+                </span>
+              </span>
+            </a>
+          </motion.div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

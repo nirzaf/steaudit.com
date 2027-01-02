@@ -19,11 +19,17 @@ export default function Services() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl font-bold text-brand-primary mb-4">
-            {t('Our Services', 'خدماتنا')}
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-secondary mb-3">
+            {t('What we do', 'ماذا نقدم')}
+          </p>
+          <h2 className="text-4xl font-extrabold tracking-tight text-brand-primary mb-4">
+            {t('Services built around your business', 'خدمات مصممة حول عملك')}
           </h2>
-          <p className="text-xl text-brand-primary/70 max-w-2xl mx-auto">
-            {t('Comprehensive solutions for your business needs', 'حلول متكاملة لتلبية احتياجات عملك')}
+          <p className="text-xl text-brand-primary/70 max-w-2xl mx-auto leading-relaxed">
+            {t(
+              'Audit, tax, accounting and advisory under one roof in Doha — so nothing falls between providers, and every deadline is owned.',
+              'التدقيق والضرائب والمحاسبة والاستشارات تحت سقف واحد في الدوحة — حتى لا يضيع شيء بين مقدمي الخدمات، ويكون لكل موعد نهائي مسؤول واضح.'
+            )}
           </p>
         </motion.div>
 
@@ -52,6 +58,26 @@ export default function Services() {
               <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-secondary to-brand-accent transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
             </motion.div>
           ))}
+        </div>
+
+        <div className="mt-14 text-center">
+          <p className="text-lg text-brand-primary/70">
+            {t('Not sure which service you need?', 'لست متأكداً من الخدمة التي تحتاجها؟')}
+          </p>
+          <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a
+              href="/services"
+              className="inline-flex items-center justify-center rounded-xl bg-brand-primary px-7 py-3.5 font-semibold text-white transition hover:bg-brand-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+            >
+              {t('View all services', 'عرض جميع الخدمات')}
+            </a>
+            <a
+              href="/contact"
+              className="inline-flex items-center justify-center rounded-xl border border-brand-secondary/30 bg-white px-7 py-3.5 font-semibold text-brand-secondary transition hover:border-brand-secondary hover:bg-brand-secondary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+            >
+              {t('Talk to our team', 'تحدث إلى فريقنا')}
+            </a>
+          </div>
         </div>
       </div>
     </div>
