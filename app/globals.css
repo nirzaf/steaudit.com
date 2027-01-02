@@ -891,3 +891,19 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 3D service icons (rendered offline with Bob; docs/3d-icons) */
+.service-icon-3d {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgba(15, 42, 74, 0.22));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .service-icon-3d {
+  transform: translateY(-4px) rotate(-2deg) scale(1.05);
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-icon-3d { transition: none; }
+  .group:hover .service-icon-3d { transform: none; }
+}

@@ -1,0 +1,7 @@
+# STE 3D service icon: investment-strategies — rendered offline with Bob (github.com/bndrwe/bob)
+pie = cyl(0.36,0.16,axis=z, at=(0,0,-0.12)) | mat("plastic", color="#38b2ac", roughness=0.3)
+slice = cyl(0.36,0.16, at=(0.10,0.06,0.10)) | cut(box(0.8,0.8,0.3, at=(-0.3,-0.3,0.10))) | mat("plastic", color="#d9a441", roughness=0.3)
+bar1 = box(0.12,0.12,0.28, at=(-0.44,0.20,0.02)) | bevel(all,0.02,segs=2) | mat("plastic", color="#2b6cb0", roughness=0.35)
+bar2 = box(0.12,0.12,0.44, at=(-0.24,0.24,0.14)) | bevel(all,0.02,segs=2) | mat("plastic", color="#0f2a4a", roughness=0.35)
+camera((0.85,-2.3,0.85),(0,0,0),fov=32)
+render(size=(384,384), spp=48, transparent=true, ground=false)
