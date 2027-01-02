@@ -10,6 +10,7 @@ import Performance from '@/components/Performance';
 import PrimeGlobal from '@/components/PrimeGlobal';
 import CrmMarketingSection from '@/components/CrmMarketingSection';
 import { buildMetadata } from '@/lib/metadata';
+import NewOfficeOpeningPopup from '@/components/NewOfficeOpeningPopup';
 
 // Dynamically import heavy components with GSAP/Lottie animations
 const ServicesShowcase = dynamic(() => import('@/components/ServicesShowcase'), {
@@ -25,6 +26,7 @@ export const metadata: Metadata = buildMetadata('home', '/');
 export default function HomePage() {
     return (
         <div className="bg-site-bg">
+            <NewOfficeOpeningPopup />
             <Hero />
             <AuditFilingBanner />
             <WhyChooseUs />

@@ -105,7 +105,7 @@ const Footer = () => {
             <ul className="space-y-4 text-gray-400">
               <li className="flex items-start gap-3">
                 <MapPin size={20} className="text-brand-secondary shrink-0 mt-1" />
-                <span>{t('Doha, Qatar', 'الدوحة، قطر')}</span>
+                <a href="https://maps.google.com/?q=25.279182,51.551842" target="_blank" rel="noopener noreferrer" className="hover:text-brand-accent transition-colors">{t('Global Business Center, Corniche Road, 2nd Floor, Office 1, Doha, Qatar', 'مركز الأعمال العالمي، طريق الكورنيش، الطابق الثاني، مكتب 1، الدوحة، قطر')}</a>
               </li>
               <li className="flex items-center gap-3">
                 <Phone size={20} className="text-brand-secondary shrink-0" />

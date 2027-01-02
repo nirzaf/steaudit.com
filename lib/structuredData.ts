@@ -19,15 +19,15 @@ export const organizationSchema = {
     address: {
         '@type': 'PostalAddress',
         streetAddress:
-            'Flat No. 2, Floor No. 1, Street No 220, Building No 9, Zone 27, Umm Ghuwalina',
+            'Global Business Center, Corniche Road, 2nd Floor, Office 1',
         addressLocality: 'Doha',
         addressRegion: 'Qatar',
         addressCountry: 'QA',
     },
     geo: {
         '@type': 'GeoCoordinates',
-        latitude: 25.2814,
-        longitude: 51.5422,
+        latitude: 25.279182,
+        longitude: 51.551842,
     },
     openingHoursSpecification: {
         '@type': 'OpeningHoursSpecification',
