@@ -16,6 +16,7 @@ const AnimatedTarget = () => (
       strokeLinecap="round"
       strokeLinejoin="round"
       className="w-8 h-8 text-brand-secondary relative z-10"
+      aria-hidden="true"
     >
       <circle cx="12" cy="12" r="10" className="opacity-20" />
       <circle cx="12" cy="12" r="6" className="group-hover:scale-110 transition-transform duration-500 origin-center" />
@@ -36,6 +37,7 @@ const AnimatedEye = () => (
       strokeLinecap="round"
       strokeLinejoin="round"
       className="w-10 h-10 text-brand-secondary relative z-10"
+      aria-hidden="true"
     >
       <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" className="group-hover:stroke-brand-secondary transition-colors" />
       <circle cx="12" cy="12" r="3" className="fill-brand-accent/20">
@@ -69,51 +71,50 @@ export default function MissionVision() {
   const t = (en: string, ar: string) => (locale === 'ar' ? ar : en);
 
   return (
-    <section className="pt-8 pb-24 relative overflow-hidden bg-gradient-to-b from-white to-brand-neutral/60" dir={isRTL ? 'rtl' : 'ltr'}>
+    <section className="py-20 relative overflow-hidden bg-gradient-to-b from-white to-brand-neutral/60" dir={isRTL ? 'rtl' : 'ltr'}>
       {/* Background Decoration */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute transform rotate-12 -right-40 -top-40 w-96 h-96 rounded-full bg-brand-secondary/15"></div>
-        <div className="absolute transform -rotate-12 -left-40 -bottom-40 w-96 h-96 rounded-full bg-brand-accent/15"></div>
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div className="absolute transform rotate-12 -end-40 -top-40 w-96 h-96 rounded-full bg-brand-secondary/10" />
+        <div className="absolute transform -rotate-12 -start-40 -bottom-40 w-96 h-96 rounded-full bg-brand-accent/10" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="text-center mb-20">
-          <motion.h2 
+        <div className="text-center mb-16">
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="text-4xl font-bold text-gray-900 mb-4"
+            className="text-3xl sm:text-4xl font-extrabold text-brand-primary mb-4"
           >
             {t('Our Mission & Vision', 'رسالتنا ورؤيتنا')}
           </motion.h2>
-          <motion.div 
-            initial={{ scale: 0 }}
-            whileInView={{ scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+          <motion.div
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
             viewport={{ once: true }}
-            className="w-24 h-1 bg-brand-secondary mx-auto rounded-full"
-          ></motion.div>
+            className="w-24 h-1 bg-gradient-to-r from-brand-secondary to-brand-accent mx-auto rounded-full"
+          />
         </div>
 
-        <div className="grid md:grid-cols-2 gap-12">
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
           {/* Mission Card */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55 }}
             viewport={{ once: true }}
-            className="group relative bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-all duration-500"
+            className="group relative card card-hover p-8"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-brand-secondary/5 to-transparent rounded-2xl transition-opacity duration-500"></div>
             <div className="relative">
-              <div className="flex items-center mb-6">
-                <div className="p-3 bg-brand-secondary/10 rounded-xl">
+              <div className="flex items-center gap-4 mb-6">
+                <div className="p-3 bg-brand-secondary/10 rounded-xl shrink-0">
                   <AnimatedTarget />
                 </div>
-                <h3 className="text-2xl font-bold text-brand-primary ml-4">{t('Our Mission', 'رسالتنا')}</h3>
+                <h3 className="text-2xl font-bold text-brand-primary">{t('Our Mission', 'رسالتنا')}</h3>
               </div>
-              <p className="text-lg text-brand-primary/70 leading-relaxed mb-6">
+              <p className="text-lg text-slate-600 leading-relaxed mb-6">
                 {t(
                   'Delivering excellence in auditing and consultancy services through innovative solutions and unwavering commitment to quality.',
                   'تقديم التميز في خدمات التدقيق والاستشارات عبر حلول مبتكرة والتزام راسخ بالجودة.'
@@ -125,9 +126,9 @@ export default function MissionVision() {
                   t('Client Satisfaction', 'رضا العملاء'),
                   t('Innovative Solutions', 'حلول مبتكرة')
                 ].map((item) => (
-                  <li key={item} className="flex items-center text-gray-700">
-                    <ArrowRight className="w-5 h-5 text-brand-secondary mr-2" />
-                    {item}
+                  <li key={item} className="flex items-center gap-2.5 text-slate-700 font-medium">
+                    <ArrowRight className={`w-4 h-4 text-brand-secondary shrink-0 ${isRTL ? 'rotate-180' : ''}`} aria-hidden="true" />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
@@ -136,21 +137,20 @@ export default function MissionVision() {
 
           {/* Vision Card */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.1 }}
             viewport={{ once: true }}
-            className="group relative bg-white rounded-2xl shadow-xl p-8 hover:shadow-2xl transition-all duration-500"
+            className="group relative card card-hover p-8"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-brand-secondary/5 to-transparent rounded-2xl transition-opacity duration-500"></div>
             <div className="relative">
-              <div className="flex items-center mb-6">
-                <div className="p-3 bg-brand-secondary/10 rounded-xl">
+              <div className="flex items-center gap-4 mb-6">
+                <div className="p-3 bg-brand-secondary/10 rounded-xl shrink-0">
                   <AnimatedEye />
                 </div>
-                <h3 className="text-2xl font-bold text-brand-primary ml-4">{t('Our Vision', 'رؤيتنا')}</h3>
+                <h3 className="text-2xl font-bold text-brand-primary">{t('Our Vision', 'رؤيتنا')}</h3>
               </div>
-              <p className="text-lg text-brand-primary/70 leading-relaxed mb-6">
+              <p className="text-lg text-slate-600 leading-relaxed mb-6">
                 {t(
                   'Shaping the future of financial services in Qatar by setting new standards of excellence and innovation in auditing and consultancy.',
                   'صناعة مستقبل الخدمات المالية في قطر بوضع معايير جديدة للتميز والابتكار في التدقيق والاستشارات.'
@@ -162,9 +162,9 @@ export default function MissionVision() {
                   t('Continuous Innovation', 'ابتكار مستمر'),
                   t('Regional Excellence', 'تميز إقليمي')
                 ].map((item) => (
-                  <li key={item} className="flex items-center text-gray-700">
-                    <ArrowRight className="w-5 h-5 text-brand-secondary mr-2" />
-                    {item}
+                  <li key={item} className="flex items-center gap-2.5 text-slate-700 font-medium">
+                    <ArrowRight className={`w-4 h-4 text-brand-secondary shrink-0 ${isRTL ? 'rotate-180' : ''}`} aria-hidden="true" />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>

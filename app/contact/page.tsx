@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Contact from '@/components/Contact';
 import JsonLd from '@/components/JsonLd';
@@ -18,10 +19,12 @@ export default function ContactPage() {
     const contactPageSchema = buildContactPageSchema();
 
     return (
-        <div >
+        <div>
             <JsonLd data={breadcrumbList} id="breadcrumb-contact" />
             <JsonLd data={contactPageSchema} id="contact-page-schema" />
-            <Contact />
+            <Suspense fallback={<div className="min-h-screen bg-site-bg" />}>
+                <Contact />
+            </Suspense>
         </div>
     );
 }

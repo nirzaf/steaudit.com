@@ -17,9 +17,9 @@ export default function Hero() {
   const reduceMotion = useReducedMotion();
   const t = (en: string, ar: string) => (locale === 'ar' ? ar : en);
   const fade = (delay: number) => ({
-    initial: reduceMotion ? false : { opacity: 0, y: 24 },
+    initial: reduceMotion ? false : { opacity: 0, y: 20 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.7, delay },
+    transition: { duration: 0.65, delay },
   });
 
   const trustItems = [
@@ -37,20 +37,20 @@ export default function Hero() {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-32 sm:px-6 sm:pt-36 lg:px-8 lg:pb-24 lg:pt-40">
-        <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 sm:pt-16 lg:px-8 lg:pb-24 lg:pt-20">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div>
             <motion.p
               {...fade(0.05)}
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-accent-alt"
             >
-              <BadgeCheck className="h-4 w-4" aria-hidden="true" />
+              <BadgeCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
               {t('Salem Taleb Efaifa · Auditing & Consulting', 'سالم طالب عفيفة · للتدقيق والاستشارات')}
             </motion.p>
 
             <motion.h1
               {...fade(0.15)}
-              className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight !text-white sm:text-5xl xl:text-6xl"
+              className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl xl:text-6xl"
             >
               {t('Audit & advisory that gives Qatar businesses ', 'تدقيق واستشارات تمنح شركات قطر ')}
               <span className="bg-gradient-to-r from-brand-accent-alt to-brand-accent bg-clip-text text-transparent">
@@ -66,14 +66,14 @@ export default function Hero() {
               )}
             </motion.p>
 
-            <motion.div {...fade(0.35)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <motion.div {...fade(0.35)} className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <Link
                 href="/contact"
-                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-secondary to-brand-accent px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-secondary/30 transition hover:shadow-xl hover:shadow-brand-accent/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-alt focus-visible:ring-offset-2 focus-visible:ring-offset-brand-primary-dark"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-secondary to-brand-accent px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-brand-secondary/30 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-accent/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent-alt focus-visible:ring-offset-2 focus-visible:ring-offset-brand-primary-dark"
               >
                 {t('Book a consultation', 'احجز استشارة')}
                 <ArrowRight
-                  className={`h-5 w-5 transition-transform group-hover:translate-x-0.5 ${isRTL ? 'rotate-180' : ''}`}
+                  className={`h-5 w-5 transition-transform ${isRTL ? 'rotate-180 group-hover:-translate-x-0.5' : 'group-hover:translate-x-0.5'}`}
                   aria-hidden="true"
                 />
               </Link>
@@ -81,7 +81,7 @@ export default function Hero() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 py-3.5 text-base font-semibold text-white backdrop-blur transition hover:border-emerald-400/50 hover:bg-emerald-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-primary-dark"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 py-3.5 text-base font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:border-emerald-400/50 hover:bg-emerald-500/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-primary-dark"
               >
                 <MessageCircle className="h-5 w-5 text-emerald-400" aria-hidden="true" />
                 {t('Chat on WhatsApp', 'تحدث عبر واتساب')}
@@ -96,7 +96,7 @@ export default function Hero() {
 
             <motion.ul
               {...fade(0.45)}
-              className="mt-10 grid max-w-xl grid-cols-1 gap-x-6 gap-y-3 border-t border-white/10 pt-7 min-[480px]:grid-cols-2"
+              className="mt-9 grid max-w-xl grid-cols-1 gap-x-6 gap-y-3 border-t border-white/10 pt-7 min-[480px]:grid-cols-2"
             >
               {trustItems.map(({ icon: Icon, label }) => (
                 <li key={label} className="flex items-center gap-2.5 text-sm font-medium text-slate-200">
@@ -112,7 +112,7 @@ export default function Hero() {
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.2 }}
+            transition={{ duration: 0.85, delay: 0.2 }}
             className="relative mb-6 lg:mb-0"
           >
             <div
