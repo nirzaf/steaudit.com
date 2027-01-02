@@ -1,5 +1,19 @@
-export const services = [
+import type { ServiceCategory } from '../types/service';
+
+export interface ServiceDataItem {
+  id: string;
+  category: ServiceCategory;
+  title: string;
+  description: string;
+  titleAr: string;
+  descriptionAr: string;
+  icon: string;
+}
+
+export const services: ServiceDataItem[] = [
   {
+    id: 'external-audit',
+    category: 'audit',
     title: 'External Audit',
     description: 'Professional and independent examination of financial statements and accounting records.',
     titleAr: 'التدقيق الخارجي',
@@ -7,6 +21,8 @@ export const services = [
     icon: 'FileText',
   },
   {
+    id: 'real-time-accounting-software',
+    category: 'accounting',
     title: 'Real Time Accounting Software',
     description: 'Modern cloud-based accounting solutions for real-time financial tracking and management.',
     titleAr: 'برمجيات محاسبة فورية',
@@ -14,6 +30,8 @@ export const services = [
     icon: 'BarChart2',
   },
   {
+    id: 'consulting',
+    category: 'advisory',
     title: 'Consulting',
     description: 'Expert business advice and strategic consulting services tailored to your needs.',
     titleAr: 'الاستشارات',
@@ -21,6 +39,8 @@ export const services = [
     icon: 'Lightbulb',
   },
   {
+    id: 'financial-statements',
+    category: 'accounting',
     title: 'Financial Statements',
     description: 'Comprehensive preparation and analysis of financial statements and reports.',
     titleAr: 'القوائم المالية',
@@ -28,6 +48,8 @@ export const services = [
     icon: 'Receipt',
   },
   {
+    id: 'budgeting',
+    category: 'advisory',
     title: 'Budgeting',
     description: 'Strategic budget planning and management to optimize your financial resources.',
     titleAr: 'إعداد الميزانية',
@@ -35,6 +57,8 @@ export const services = [
     icon: 'Calculator',
   },
   {
+    id: 'payroll-services',
+    category: 'accounting',
     title: 'Payroll Services',
     description: 'Complete payroll management solutions including salary processing and compliance.',
     titleAr: 'خدمات الرواتب',
@@ -42,6 +66,8 @@ export const services = [
     icon: 'CreditCard',
   },
   {
+    id: 'investment-strategies',
+    category: 'advisory',
     title: 'Investment Strategies',
     description: 'Expert guidance on investment opportunities and portfolio management.',
     titleAr: 'استراتيجيات الاستثمار',
@@ -49,13 +75,17 @@ export const services = [
     icon: 'PieChart',
   },
   {
-    title: 'Tax Return & Fillings',
+    id: 'tax-return-filings',
+    category: 'audit',
+    title: 'Tax Return & Filings',
     description: 'Professional assistance with tax preparation, planning, and compliance.',
     titleAr: 'الإقرارات والتقديمات الضريبية',
     descriptionAr: 'مساعدة مهنية في إعداد الضرائب والتخطيط والامتثال.',
     icon: 'FileText',
   },
   {
+    id: 'business-valuation',
+    category: 'advisory',
     title: 'Business Valuation',
     description: 'Comprehensive analysis and valuation of business worth and potential.',
     titleAr: 'تقييم الأعمال',
@@ -63,6 +93,8 @@ export const services = [
     icon: 'Scale',
   },
   {
+    id: 'feasibility-study',
+    category: 'advisory',
     title: 'Feasibility Study',
     description: 'Detailed analysis of project viability and potential business opportunities.',
     titleAr: 'دراسة الجدوى',
@@ -70,6 +102,8 @@ export const services = [
     icon: 'Briefcase',
   },
   {
+    id: 'book-keeping',
+    category: 'accounting',
     title: 'Book Keeping',
     description: 'Systematic recording and organization of financial transactions.',
     titleAr: 'مسك الدفاتر',
@@ -77,6 +111,8 @@ export const services = [
     icon: 'FileText',
   },
   {
+    id: 'financial-management',
+    category: 'accounting',
     title: 'Financial Management',
     description: 'Strategic planning and management of financial resources and operations.',
     titleAr: 'الإدارة المالية',
@@ -84,6 +120,8 @@ export const services = [
     icon: 'Wallet',
   },
   {
+    id: 'start-up-assistance',
+    category: 'advisory',
     title: 'Start-Up Assistance',
     description: 'Comprehensive support for new business ventures and startups.',
     titleAr: 'دعم الشركات الناشئة',
@@ -91,6 +129,8 @@ export const services = [
     icon: 'Lightbulb',
   },
   {
+    id: 'erp-consultancy',
+    category: 'advisory',
     title: 'ERP Consultancy & Implementation',
     description: 'Expert guidance in selecting and implementing ERP solutions.',
     titleAr: 'استشارات وتنفيذ أنظمة ERP',
@@ -98,6 +138,8 @@ export const services = [
     icon: 'BarChart2',
   },
   {
+    id: 'risk-assessment-internal-controls',
+    category: 'audit',
     title: 'Risk Assessment & Internal Controls',
     description: 'Comprehensive evaluation of business risks and development of robust internal control systems.',
     titleAr: 'تقييم المخاطر والرقابة الداخلية',
