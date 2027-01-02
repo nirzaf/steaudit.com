@@ -46,7 +46,7 @@ export const seoConfig: PageSEOConfig = {
   },
   contact: {
     title: 'Contact Us | Salem Taleb Efaifa Auditing & Consultancy',
-    description: 'Get in touch with our expert team for professional auditing and consulting services in Qatar. Visit our office in Umm Ghuwalina or contact us online.',
+    description: 'Get in touch with our expert team for professional auditing and consulting services in Qatar. Visit our office at Global Business Center, Corniche Road, Doha or contact us online.',
     keywords: 'contact auditor qatar, financial consultant contact, qatar accounting firm contact, ste audit location',
     titleAr: 'اتصل بنا | سالم طالب عفييفة للتدقيق والاستشارات',
     descriptionAr: 'تواصل مع فريق الخبراء لدينا للحصول على خدمات التدقيق والاستشارات المهنية في قطر. تفضل بزيارة مكتبنا في أم غويلينة أو اتصل بنا عبر الإنترنت.',

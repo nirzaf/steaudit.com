@@ -230,11 +230,11 @@ export default function Contact() {
             <div className="space-y-6">
               {/* Map and Address Cards */}
               <div className="space-y-6">
-                {/* Umm Ghuwalina Office */}
+                {/* Global Business Center Office */}
                 <div className="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-1 transition-all duration-300 border border-brand-primary/10">
                   <div className="aspect-w-16 aspect-h-9">
                     <iframe 
-                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.6769879792673!2d51.54228617593193!3d25.281449228282085!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e45c50060f6cb5f%3A0xefd74124f3bb15e2!2sSTE%20Auditing%20Services!5e0!3m2!1sen!2suk!4v1737905505800!5m2!1sen!2suk" 
+                      src="https://www.google.com/maps?q=25.279182,51.551842&output=embed" 
                       width="100%"
                       height="100%"
                       style={{ border: 0 }}
@@ -250,14 +250,14 @@ export default function Contact() {
                         <HiLocationMarker className="w-6 h-6 text-brand-primary" />
                       </div>
                       <div>
-                    <h3 className="text-xl font-semibold text-brand-primary mb-2">{t('Umm Ghuwalina Office', 'مكتب أم غويلينة')}</h3>
+                    <h3 className="text-xl font-semibold text-brand-primary mb-2">{t('Global Business Center Office', 'مكتب مركز الأعمال العالمي')}</h3>
                     <p className="text-brand-primary/70 leading-relaxed">
-                      {t('Flat No. 2, Floor No. 1,', 'شقة رقم 2، الطابق الأول،')}<br />
-                      {t('Street No. 220, Building No. 9,', 'شارع رقم 220، مبنى رقم 9،')}<br />
-                      {t('Zone 27, Umm Ghuwalina, Qatar', 'منطقة 27، أم غويلينة، قطر')}
+                      {t('Global Business Center,', 'مركز الأعمال العالمي،')}<br />
+                      {t('Corniche Road, 2nd Floor, Office 1,', 'طريق الكورنيش، الطابق الثاني، مكتب 1،')}<br />
+                      {t('Doha, Qatar', 'الدوحة، قطر')}
                     </p>
                     <a 
-                      href="https://maps.app.goo.gl/Evu1fY4TYMzaqma5A"
+                      href="https://maps.google.com/?q=25.279182,51.551842"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center mt-3 text-sm text-brand-primary/80 hover:text-brand-primary hover:underline"
