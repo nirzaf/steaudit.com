@@ -1,9 +1,9 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import { X, MapPin } from 'lucide-react';
 import { useLocale } from './LocaleProvider';
+import { NEW_OFFICE_OPENING_IMAGE } from './newOfficeOpeningImage';
 
 /**
  * New office opening announcement popup.
@@ -100,15 +100,14 @@ export default function NewOfficeOpeningPopup() {
                 >
                     <X size={20} />
                 </button>
-                <Image
-                    src="/assets/images/new-office-opening-2027.jpg"
+                <img
+                    src={NEW_OFFICE_OPENING_IMAGE}
                     alt={t(
                         'STE Salem Taleb Efaifa Auditing and Consulting — New Office Opening Ceremony, 3 January 2027 at 7:30 AM, Global Business Center, Corniche Road, 2nd Floor, Office 1. We look forward to welcoming you!',
                         'STE سالم طالب عفيفة للتدقيق والاستشارات — حفل افتتاح المكتب الجديد، 3 يناير 2027 الساعة 7:30 صباحاً، مركز الأعمال العالمي، طريق الكورنيش، الطابق الثاني، مكتب 1. نتطلع إلى الترحيب بكم!'
                     )}
-                    width={900}
-                    height={1350}
-                    priority
+                    width={800}
+                    height={1200}
                     className="h-auto w-full"
                 />
                 <div className="flex flex-col gap-2 p-4 sm:flex-row">
