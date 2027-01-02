@@ -1,5 +1,7 @@
 'use client';
 
+import { serviceIconImages } from './serviceIconImages';
+
 interface ServiceIconProps {
     title: string;
 }
@@ -24,7 +26,7 @@ const matchKey = (title: string) => {
     return key;
 };
 
-const ServiceIcon = ({ title }: ServiceIconProps) => {
+const LegacyServiceIcon = ({ title }: ServiceIconProps) => {
     const normalized = matchKey(title);
     switch (normalized) {
         case 'external audit':
@@ -180,6 +182,33 @@ const ServiceIcon = ({ title }: ServiceIconProps) => {
         default:
             return null;
     }
+};
+
+const iconIdByTitle: Record<string, string> = {
+    'external audit': 'external-audit',
+    'real time accounting software': 'real-time-accounting-software',
+    'consulting': 'consulting',
+    'financial statements': 'financial-statements',
+    'budgeting': 'budgeting',
+    'payroll services': 'payroll-services',
+    'investment strategies': 'investment-strategies',
+    'tax return & filings': 'tax-return-filings',
+    'business valuation': 'business-valuation',
+    'feasibility study': 'feasibility-study',
+    'book keeping': 'book-keeping',
+    'financial management': 'financial-management',
+    'start-up assistance': 'start-up-assistance',
+    'erp consultancy & implementation': 'erp-consultancy',
+    'risk assessment & internal controls': 'risk-assessment-internal-controls',
+};
+
+const ServiceIcon = ({ title }: ServiceIconProps) => {
+    const src = serviceIconImages[iconIdByTitle[matchKey(title)]];
+    if (!src) return <LegacyServiceIcon title={title} />;
+    return (
+        // eslint-disable-next-line @next/next/no-img-element -- embedded data-URI 3D icon
+        <img src={src} alt="" aria-hidden="true" width={256} height={256} loading="lazy" className="service-icon-3d" />
+    );
 };
 
 export default ServiceIcon;

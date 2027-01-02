@@ -1,0 +1,8 @@
+# STE 3D service icon: book-keeping — rendered offline with Bob (github.com/bndrwe/bob)
+coverL = box(0.44,0.06,0.66, at=(-0.21,0.02,0)) | bevel(all,0.02,segs=2) | rot(0,0,8) | mat("plastic", color="#2b6cb0", roughness=0.35)
+coverR = box(0.44,0.06,0.66, at=(0.21,0.02,0)) | bevel(all,0.02,segs=2) | rot(0,0,-8) | mat("plastic", color="#38b2ac", roughness=0.35)
+pageL = box(0.38,0.03,0.58, at=(-0.2,-0.03,0)) | bevel(all,0.01,segs=2) | rot(0,0,8) | mat("plastic", color="#ffffff", roughness=0.4)
+pageR = box(0.38,0.03,0.58, at=(0.2,-0.03,0)) | bevel(all,0.01,segs=2) | rot(0,0,-8) | mat("plastic", color="#ffffff", roughness=0.4)
+spine = box(0.08,0.1,0.66, at=(0,0.03,0)) | bevel(all,0.02,segs=2) | mat("plastic", color="#0f2a4a", roughness=0.35)
+camera((0.85,-2.3,0.85),(0,0,0),fov=32)
+render(size=(384,384), spp=48, transparent=true, ground=false)

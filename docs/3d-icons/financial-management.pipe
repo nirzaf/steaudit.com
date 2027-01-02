@@ -1,0 +1,8 @@
+# STE 3D service icon: financial-management — rendered offline with Bob (github.com/bndrwe/bob)
+wallet = box(0.88,0.16,0.58, at=(0,0,-0.05)) | bevel(all,0.06,segs=2) | mat("plastic", color="#0f2a4a", roughness=0.4)
+flap = box(0.88,0.03,0.2, at=(0,-0.09,0.14)) | bevel(all,0.01,segs=2) | mat("plastic", color="#2b6cb0", roughness=0.4)
+pocket = box(0.34,0.04,0.26, at=(0.24,-0.1,-0.1)) | bevel(all,0.02,segs=2) | mat("plastic", color="#38b2ac", roughness=0.4)
+coin = cyl(0.13,0.05,axis=y, at=(-0.24,-0.1,0.34)) | mat("gold", color="#d9a441", roughness=0.25)
+coin2 = cyl(0.1,0.05,axis=y, at=(0.02,-0.1,0.4)) | mat("gold", color="#f0c96a", roughness=0.25)
+camera((0.85,-2.3,0.85),(0,0,0),fov=32)
+render(size=(384,384), spp=48, transparent=true, ground=false)

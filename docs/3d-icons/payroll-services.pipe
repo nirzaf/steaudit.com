@@ -1,0 +1,8 @@
+# STE 3D service icon: payroll-services — rendered offline with Bob (github.com/bndrwe/bob)
+card = box(0.88,0.07,0.56, at=(0,0,0.02)) | bevel(all,0.04,segs=2) | mat("plastic", color="#2b6cb0", roughness=0.3)
+stripe = box(0.88,0.02,0.12, at=(0,-0.045,0.18)) | bevel(all,0.005,segs=2) | mat("plastic", color="#0f2a4a", roughness=0.35)
+chip = box(0.16,0.025,0.12, at=(-0.26,-0.05,-0.08)) | bevel(all,0.015,segs=2) | mat("plastic", color="#d9a441", roughness=0.25)
+coin = cyl(0.15,0.05,axis=y, at=(0.3,-0.1,-0.3)) | mat("gold", color="#d9a441", roughness=0.25)
+coinface = cyl(0.1,0.055,axis=y, at=(0.3,-0.1,-0.3)) | mat("gold", color="#f0c96a", roughness=0.25)
+camera((0.85,-2.3,0.85),(0,0,0),fov=32)
+render(size=(384,384), spp=48, transparent=true, ground=false)
